@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Breakout 3D</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head> 
+
+<body>
+    <div class="scene">
+        <div class="game-container">
+            <!-- Background Glow -->
+            <div class="floor-glow"></div>
+
+            <!-- Game Board (Tilted Plane) -->
+            <div class="game-board" id="gameBoard">
+                <canvas id="gameCanvas"></canvas>
+
+                <!-- 3D Floating UI Elements -->
+                <div class="ui-layer">
+                    <div id="hud" class="hud hidden">
+                        <div class="score-container">SCORE: <span id="score">0</span></div>
+                        <div class="lives-container">LIVES: <span id="lives">3</span></div>
+                        <div class="level-container">LEVEL: <span id="level">1</span></div>
+                        <button id="hudMenuBtn" class="neon-btn-small">EXIT</button>
+                    </div>
+
+                    <!-- MAIN HUB MENU -->
+                    <div id="mainMenu" class="menu-screen">
+                        <h1 class="logo glow-text">ARCADE<br>HUB 3D</h1>
+                        <div class="menu-buttons">
+                            <button id="btn-breakout" class="neon-btn">BREAKOUT</button>
+                            <button id="btn-pong" class="neon-btn">PONG</button>
+                            <button id="btn-snake" class="neon-btn">SNAKE</button>
+                            <button id="btn-space" class="neon-btn">SPACE INVADERS</button>
+                            <button id="btn-tetris" class="neon-btn">TETRIS</button>
+                        </div>
+                    </div>
+
+                    <!-- GAME SPECIFIC START SCREENS (Optional overlay before start) -->
+                    <div id="startScreen" class="menu-screen hidden">
+                        <h2 id="gameTitle" class="glow-text">GAME</h2>
+                        <p class="blink">CLICK TO START</p>
+                    </div>
+
+                    <div id="gameOverScreen" class="menu-screen hidden">
+                        <h1 class="glow-text text-red">GAME OVER</h1>
+                        <p>FINAL SCORE: <span id="finalScore">0</span></p>
+                        <button id="menuBtn" class="neon-btn">MAIN MENU</button>
+                        <button id="restartBtn" class="neon-btn">RETRY</button>
+                    </div>
+
+                    <div id="victoryScreen" class="menu-screen hidden">
+                        <h1 class="glow-text text-green">YOU WIN!</h1>
+                        <p>SCORE: <span id="victoryScore">0</span></p>
+                        <button id="nextLevelBtn" class="neon-btn">CONTINUE</button>
+                        <button id="victoryMenuBtn" class="neon-btn">MAIN MENU</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

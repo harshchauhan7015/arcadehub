@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="AEROSTRIDE – The future of running. Experience ultra-performance footwear engineered beyond gravity." />
+  <title>AEROSTRIDE – Run Beyond Gravity</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;600;700;900&family=Space+Grotesk:wght@300;400;600;700&display=swap"
+    rel="stylesheet" />
+
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+
+  <link rel="stylesheet" href="aerostride.css" />
+</head>
+
+<body>
+
+  <!-- ══════════════ LOADING SCREEN ══════════════ -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">AEROSTRIDE</div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar"></div>
+      </div>
+      <div class="loader-text">INITIALIZING EXPERIENCE</div>
+    </div>
+  </div>
+
+  <!-- ══════════════ CURSOR ══════════════ -->
+  <div id="cursor"></div>
+  <div id="cursor-trail"></div>
+
+  <!-- ══════════════ NAVIGATION ══════════════ -->
+  <nav id="navbar">
+    <div class="nav-logo">AEROSTRIDE</div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#technology">Technology</a></li>
+      <li><a href="#materials">Materials</a></li>
+      <li><a href="#performance">Performance</a></li>
+      <li><a href="#colorways">Colorways</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+    </ul>
+    <button class="nav-cta" id="nav-buy-btn">Buy Now</button>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="ham-line ham-top"></span>
+      <span class="ham-line ham-mid"></span>
+      <span class="ham-line ham-bot"></span>
+    </button>
+  </nav>
+
+  <!-- ══════════════ MOBILE MENU DRAWER ══════════════ -->
+  <div class="mobile-menu-backdrop" id="mobile-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div class="mobile-menu-header">
+      <div class="mobile-menu-logo">AEROSTRIDE</div>
+      <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <line x1="2" y1="2" x2="20" y2="20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <line x1="20" y1="2" x2="2" y2="20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-menu-nav">
+      <a class="mobile-nav-link" href="#hero">Home</a>
+      <a class="mobile-nav-link" href="#technology">Technology</a>
+      <a class="mobile-nav-link" href="#materials">Materials</a>
+      <a class="mobile-nav-link" href="#performance">Performance</a>
+      <a class="mobile-nav-link" href="#colorways">Colorways</a>
+      <a class="mobile-nav-link" href="#gallery">Gallery</a>
+    </nav>
+    <div class="mobile-menu-footer">
+      <button class="btn-primary pulse-glow mobile-menu-cta" id="mobile-buy-btn">Shop Now</button>
+    </div>
+  </aside>
+
+  <!-- ══════════════ HERO SECTION ══════════════ -->
+  <section id="hero" class="section hero-section">
+
+    <!-- Particle Field -->
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow" data-reveal>AEROSTRIDE 2026 COLLECTION</div>
+      <h1 class="hero-headline" data-reveal>
+        <span class="line">Run</span>
+        <span class="line gradient-text">Beyond</span>
+        <span class="line">Gravity</span>
+      </h1>
+      <p class="hero-sub" data-reveal>Engineered for those who refuse to be bound by limits.</p>
+      <div class="hero-cta-group" data-reveal>
+        <button class="btn-primary pulse-glow" id="hero-buy-btn">Shop Now</button>
+        <button class="btn-ghost" id="hero-explore-btn">Explore Tech ↓</button>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <div class="scroll-indicator">
+        <div class="scroll-dot"></div>
+      </div>
+      <span>Scroll to explore</span>
+    </div>
+
+    <!-- Hero ambient glow ring -->
+    <div class="glow-ring"></div>
+    <div class="glow-ring glow-ring-2"></div>
+  </section>
+
+  <!-- ══════════════ TECHNOLOGY SECTION ══════════════ -->
+  <section id="technology" class="section tech-section">
+    <div class="section-canvas-bg" id="tech-canvas-area"></div>
+
+    <div class="section-content tech-content">
+      <div class="section-label" data-reveal>INNOVATION</div>
+      <h2 class="section-title" data-reveal>Built for <span class="gradient-text">Champions</span></h2>
+      <p class="section-desc" data-reveal>Three proprietary technologies working in perfect harmony to push the
+        boundaries of human performance.</p>
+
+      <div class="tech-features">
+        <div class="tech-card" data-feature="aerofoam" data-reveal>
+          <div class="tech-card-icon">
+            <svg viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="18" stroke="url(#g1)" stroke-width="1.5" />
+              <path d="M12 20 Q20 10 28 20 Q20 30 12 20Z" fill="url(#g1)" opacity="0.6" />
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="40" y2="40">
+                  <stop stop-color="#00D4FF" />
+                  <stop offset="1" stop-color="#8B5CF6" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3>AeroFoam™ Cushioning</h3>
+          <p>Adaptive nitrogen-infused foam responds to your stride, absorbing 40% more impact than traditional
+            midsoles.</p>
+          <div class="feature-bar">
+            <div class="feature-bar-fill" data-val="92"></div>
+          </div>
+          <span class="feature-val">92% Energy Return</span>
+        </div>
+        <div class="tech-card" data-feature="carbonflex" data-reveal>
+          <div class="tech-card-icon">
+            <svg viewBox="0 0 40 40" fill="none">
+              <rect x="6" y="18" width="28" height="4" rx="2" fill="url(#g2)" opacity="0.8" />
+              <path d="M10 14 L30 14" stroke="url(#g2)" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M10 26 L30 26" stroke="url(#g2)" stroke-width="1.5" stroke-linecap="round" />
+              <defs>
+                <linearGradient id="g2" x1="0" y1="0" x2="40" y2="40">
+                  <stop stop-color="#00D4FF" />
+                  <stop offset="1" stop-color="#8B5CF6" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3>CarbonFlex™ Plate</h3>
+          <p>Ultra-lightweight carbon fiber plate propels you forward with each step, improving running economy by 4%.
+          </p>
+          <div class="feature-bar">
+            <div class="feature-bar-fill" data-val="87"></div>
+          </div>
+          <span class="feature-val">87% Speed Boost</span>
+        </div>
+        <div class="tech-card" data-feature="hypergrip" data-reveal>
+          <div class="tech-card-icon">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M8 28 Q14 16 20 20 Q26 24 32 12" stroke="url(#g3)" stroke-width="2" stroke-linecap="round" />
+              <circle cx="20" cy="20" r="3" fill="url(#g3)" />
+              <defs>
+                <linearGradient id="g3" x1="0" y1="0" x2="40" y2="40">
+                  <stop stop-color="#00D4FF" />
+                  <stop offset="1" stop-color="#8B5CF6" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3>HyperGrip™ Outsole</h3>
+          <p>Multi-directional lugs with proprietary rubber compound deliver 360° traction across all terrain types.</p>
+          <div class="feature-bar">
+            <div class="feature-bar-fill" data-val="96"></div>
+          </div>
+          <span class="feature-val">96% Grip Rating</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ MATERIALS SECTION ══════════════ -->
+  <section id="materials" class="section materials-section">
+    <div class="materials-grid">
+      <div class="materials-left" data-reveal>
+        <div class="section-label">CRAFTSMANSHIP</div>
+        <h2 class="section-title">Every Thread. <br><span class="gradient-text">Perfected.</span></h2>
+        <p class="section-desc">Woven from aerospace-grade AeroKnit™ — a breathable, four-way stretch mesh that adapts
+          to every movement like a second skin.</p>
+        <ul class="material-list">
+          <li class="material-item" data-reveal>
+            <div class="mat-dot"></div>
+            <div>
+              <strong>AeroKnit™ Upper</strong>
+              <span>Breathable 4-way stretch mesh</span>
+            </div>
+          </li>
+          <li class="material-item" data-reveal>
+            <div class="mat-dot"></div>
+            <div>
+              <strong>NanoWeave Reinforcement</strong>
+              <span>Structural support at high-stress points</span>
+            </div>
+          </li>
+          <li class="material-item" data-reveal>
+            <div class="mat-dot"></div>
+            <div>
+              <strong>ThermoFuse Heel</strong>
+              <span>Heat-molded lockdown collar</span>
+            </div>
+          </li>
+          <li class="material-item" data-reveal>
+            <div class="mat-dot"></div>
+            <div>
+              <strong>BioLace™ System</strong>
+              <span>Tension-distributing lace structure</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="materials-right">
+        <div class="texture-showcase">
+          <div class="texture-layer texture-1"></div>
+          <div class="texture-layer texture-2"></div>
+          <div class="texture-layer texture-3"></div>
+          <div class="texture-canvas-wrap">
+            <canvas id="materials-canvas"></canvas>
+          </div>
+          <div class="texture-label">AeroKnit™</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ PERFORMANCE SECTION ══════════════ -->
+  <section id="performance" class="section performance-section">
+    <div class="perf-bg"></div>
+    <div class="perf-content">
+      <div class="section-label" data-reveal>PERFORMANCE</div>
+      <h2 class="section-title perf-title" data-reveal>Numbers <br><span class="gradient-text">Don't Lie.</span></h2>
+
+      <div class="perf-stats">
+        <div class="perf-stat" data-reveal>
+          <div class="stat-circle" data-pct="40">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" class="stat-bg" />
+              <circle cx="60" cy="60" r="52" class="stat-fill" id="stat-fill-1" />
+            </svg>
+            <div class="stat-label">
+              <span class="stat-num" data-count="40">0</span>
+              <span class="stat-unit">%</span>
+            </div>
+          </div>
+          <p>Impact Reduction</p>
+        </div>
+        <div class="perf-stat" data-reveal>
+          <div class="stat-circle" data-pct="92">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" class="stat-bg" />
+              <circle cx="60" cy="60" r="52" class="stat-fill" id="stat-fill-2" />
+            </svg>
+            <div class="stat-label">
+              <span class="stat-num" data-count="92">0</span>
+              <span class="stat-unit">%</span>
+            </div>
+          </div>
+          <p>Energy Return</p>
+        </div>
+        <div class="perf-stat" data-reveal>
+          <div class="stat-circle" data-pct="65">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" class="stat-bg" />
+              <circle cx="60" cy="60" r="52" class="stat-fill" id="stat-fill-3" />
+            </svg>
+            <div class="stat-label">
+              <span class="stat-num" data-count="180">0</span>
+              <span class="stat-unit">g</span>
+            </div>
+          </div>
+          <p>Shoe Weight</p>
+        </div>
+        <div class="perf-stat" data-reveal>
+          <div class="stat-circle" data-pct="78">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" class="stat-bg" />
+              <circle cx="60" cy="60" r="52" class="stat-fill" id="stat-fill-4" />
+            </svg>
+            <div class="stat-label">
+              <span class="stat-num" data-count="4">0</span>
+              <span class="stat-unit">%</span>
+            </div>
+          </div>
+          <p>Economy Gain</p>
+        </div>
+      </div>
+
+      <div class="perf-speed-bar" data-reveal>
+        <div class="speed-label">RUN SPEED INDEX</div>
+        <div class="speed-track">
+          <div class="speed-fill" id="speed-fill"></div>
+          <div class="speed-pulse"></div>
+        </div>
+        <span class="speed-score">9.8 / 10</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ COLORWAYS SECTION ══════════════ -->
+  <section id="colorways" class="section colorways-section">
+    <div class="colorways-content">
+      <div class="section-label" data-reveal>COLORWAYS</div>
+      <h2 class="section-title" data-reveal>Your Shade. <br><span class="gradient-text">Your Identity.</span></h2>
+
+      <div class="color-picker-wrap">
+        <div class="color-swatches" id="color-swatches">
+          <button class="swatch active" data-color="electric-blue" data-hex="#00D4FF" data-hex2="#0066ff"
+            style="--sw: #00D4FF" title="Electric Blue" id="swatch-blue"></button>
+          <button class="swatch" data-color="neon-purple" data-hex="#8B5CF6" data-hex2="#4f1ca8" style="--sw: #8B5CF6"
+            title="Neon Purple" id="swatch-purple"></button>
+          <button class="swatch" data-color="phantom-black" data-hex="#1a1a2e" data-hex2="#000000" style="--sw: #1a1a2e"
+            title="Phantom Black" id="swatch-black"></button>
+          <button class="swatch" data-color="chrome-silver" data-hex="#C0C0C0" data-hex2="#888888" style="--sw: #C0C0C0"
+            title="Chrome Silver" id="swatch-silver"></button>
+          <button class="swatch" data-color="nova-red" data-hex="#FF2D55" data-hex2="#8B0000" style="--sw: #FF2D55"
+            title="Nova Red" id="swatch-red"></button>
+          <button class="swatch" data-color="toxic-green" data-hex="#00FF88" data-hex2="#007744" style="--sw: #00FF88"
+            title="Toxic Green" id="swatch-green"></button>
+        </div>
+
+        <div class="color-canvas-wrap">
+          <canvas id="colorway-canvas"></canvas>
+          <div class="color-name-display" id="color-name-display">Electric Blue</div>
+        </div>
+
+        <div class="color-details">
+          <div class="color-sku" id="color-sku">AS-2026-EB</div>
+          <div class="color-price">$289 <span>USD</span></div>
+          <button class="btn-primary pulse-glow" id="color-buy-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ GALLERY / LIFESTYLE SECTION ══════════════ -->
+  <section id="gallery" class="section gallery-section">
+    <div class="gallery-bg" id="gallery-bg"></div>
+    <div class="gallery-overlay"></div>
+
+    <div class="gallery-content">
+      <div class="section-label" data-reveal>LIFESTYLE</div>
+      <h2 class="section-title" data-reveal>Move at the <br><span class="gradient-text">Speed of Now.</span></h2>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item" data-reveal>
+        <div class="gallery-card gi-1">
+          <div class="gallery-tag">URBAN</div>
+        </div>
+      </div>
+      <div class="gallery-item" data-reveal>
+        <div class="gallery-card gi-2">
+          <div class="gallery-tag">TRACK</div>
+        </div>
+      </div>
+      <div class="gallery-item" data-reveal>
+        <div class="gallery-card gi-3">
+          <div class="gallery-tag">TRAIL</div>
+        </div>
+      </div>
+      <div class="gallery-item" data-reveal>
+        <div class="gallery-card gi-4">
+          <div class="gallery-tag">STREET</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ CTA SECTION ══════════════ -->
+  <section id="cta" class="section cta-section">
+    <canvas id="cta-canvas"></canvas>
+    <div class="cta-content">
+      <div class="cta-eyebrow" data-reveal>THE FUTURE IS NOW</div>
+      <h2 class="cta-headline" data-reveal>
+        Experience the<br>
+        <span class="gradient-text">Future of Running</span>
+      </h2>
+      <p class="cta-desc" data-reveal>Limited drop. Every stride, reimagined.</p>
+      <div class="cta-pricing" data-reveal>
+        <span class="cta-price">$289</span>
+        <span class="cta-retail">Retail</span>
+      </div>
+      <button class="btn-cta-mega pulse-glow" id="main-buy-btn" data-reveal>
+        <span>BUY NOW</span>
+        <div class="btn-glow-ring"></div>
+      </button>
+      <p class="cta-fine" data-reveal>Available March 15, 2026 · Free shipping worldwide</p>
+    </div>
+  </section>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer id="footer" class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">AEROSTRIDE</div>
+        <p>Run Beyond Gravity</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#">Technology</a>
+          <a href="#">Materials</a>
+          <a href="#">Performance</a>
+          <a href="#">Colorways</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About Us</a>
+          <a href="#">Athletes</a>
+          <a href="#">Sustainability</a>
+          <a href="#">Careers</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Size Guide</a>
+          <a href="#">Returns</a>
+          <a href="#">FAQ</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AEROSTRIDE. All rights reserved.</span>
+      <span>Privacy · Terms · Cookies</span>
+    </div>
+  </footer>
+
+  <script src="aerostride.js"></script>
+</body>
+
+</html>
